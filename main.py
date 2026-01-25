@@ -48,7 +48,18 @@ async def on_ready():  # Print bot info on ready
     for guild in bot.guilds:
         print(f"- {guild.name} (ID: {guild.id})")
     print(f"✓ | Ready! Ping: {round(bot.latency * 1000)}ms")
-
+    
+@bot.before_invoke
+async def auto_indicator(ctx):
+    try:
+        if isinstance(ctx, discord.ApplicationContext):
+            if not ctx.response.is_done():
+                await ctx.defer() 
+    except discord.NotFound:
+        pass
+    except Exception as e:
+        print(f"Error while acknowledging interaction: {e}")
+        
 # Startup
 if __name__ == '__main__':
     db = startup(os.getenv("DB_URL"))  # Connect to MongoDB
