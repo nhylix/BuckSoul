@@ -1,0 +1,11 @@
+gifs:
+  kill:
+    - "https://c.tenor.com/5Eei_cT7zZIAAAAd/tenor.gif"
+  miss:
+    - "https://c.tenor.com/wlhqh7kdtVgAAAAC/tenor.gif"
+
+cooldowns:
+  shoot: 60
+  bigshot: 90      
+  save: 2700       
+  gambit: 240      
